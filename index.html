@@ -56,14 +56,14 @@ header .btn{min-height:44px;padding:6px 18px;border-radius:13px;box-shadow:none}
 <section id="home">
 <div><h1>Your design, in your hands</h1>
 <p>We 3D print architectural scale models from your SketchUp or Revit file. Send it raw or ready to print, and we reply with a quote and a finish date.</p>
-<div class="acts"><a class="btn" data-order>Place an order</a><a class="btn alt" data-order>Track my order</a></div></div>
+<div class="acts"><a class="btn" data-order>Place an order</a><a class="btn alt" data-order="?track">Track my order</a></div></div>
 <div class="stage"><svg id="model" viewBox="0 0 550 500" role="img" aria-label="A 3D printer nozzle printing a new layer on a cluster of stacked towers"></svg></div>
 </section>
 
 <section id="thesis" style="padding-block:0"><div class="card glow promo">
 <div><h2>Thesis grade of 90% or higher? Get 30% cashback.</h2><p>Limited time offer. Print with us until January 31, 2027. <b id="left"></b></p>
 <p class="m" style="margin-top:8px">Your grade can come out later. To claim it, post your grade on your social media and send us the link.</p></div>
-<a class="btn" data-order>Add it to my order</a></div></section>
+<a class="btn" data-order="?thesis">Add it to my order</a></div></section>
 
 <section id="do"><h2>What do you need?</h2>
 <ul class="g">
@@ -84,20 +84,21 @@ header .btn{min-height:44px;padding:6px 18px;border-radius:13px;box-shadow:none}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.f label{font-weight:600;font-size:15px}
 .f input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:600 16px Montserrat,Arial,sans-serif;color:var(--w);background:var(--in);border:1px solid #55555B;border-radius:14px}
 #dims{font-weight:700;font-size:clamp(30px,4.6vw,46px);line-height:1.15;letter-spacing:-.03em}
-#bars{display:grid;gap:12px;margin:18px 0 10px}#bars li{display:grid;grid-template-columns:62px minmax(0,1fr) 68px;gap:10px;align-items:center;font-weight:600;font-size:15px}#bars i{height:14px;border-radius:7px;background:#303034;overflow:hidden}#bars b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#B53A00,#FF5200)}#bars span:last-child{text-align:right}
+#dims small{display:block;margin-top:6px;font-weight:500;font-size:16px;letter-spacing:0;color:var(--m)}#bars small{display:block;font-weight:500;font-size:13px;color:var(--m)}.mm{position:relative}.mm input{padding-right:98px}.mm small{position:absolute;right:14px;bottom:14px;line-height:22px;font-weight:500;font-size:13px;color:var(--m);pointer-events:none}
+#bars{display:grid;gap:12px;margin:18px 0 10px}#bars li{display:grid;grid-template-columns:62px minmax(0,1fr) 84px;gap:10px;align-items:center;font-weight:600;font-size:15px}#bars i{height:14px;border-radius:7px;background:#303034;overflow:hidden}#bars b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#B53A00,#FF5200)}#bars span:last-child{text-align:right}
 .say{padding-top:14px;margin-top:14px;border-top:1px solid var(--line);color:var(--m)}.say strong{display:block;color:var(--w);font-size:18px}
-@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="scale"><h2>How big will it print?</h2>
 <div class="card calc"><div><p>Type the real size of your building. The numbers here are an example.</p>
 <div class="f">
-<label>Length, m<input id="cL" type="number" min="0" step="any" inputmode="decimal" value="30"></label>
-<label>Width, m<input id="cW" type="number" min="0" step="any" inputmode="decimal" value="18"></label>
-<label>Height, m<input id="cH" type="number" min="0" step="any" inputmode="decimal" value="12"></label>
+<label class="mm">Length, mm<input id="cL" type="number" min="0" step="any" inputmode="decimal" value="30000"><small></small></label>
+<label class="mm">Width, mm<input id="cW" type="number" min="0" step="any" inputmode="decimal" value="18000"><small></small></label>
+<label class="mm">Height, mm<input id="cH" type="number" min="0" step="any" inputmode="decimal" value="12000"><small></small></label>
 <label>Scale, 1 to<input id="cS" type="number" min="1" step="any" inputmode="numeric" value="200"></label>
-<label style="grid-column:1/-1">Thinnest wall in your model, mm<input id="cT" type="number" min="0" step="any" inputmode="decimal" value="200"></label>
+<label class="mm" style="grid-column:1/-1">Thinnest wall in your model, mm<input id="cT" type="number" min="0" step="any" inputmode="decimal" value="200"><small></small></label>
 </div></div>
-<div aria-live="polite"><p id="dims"></p><ul id="bars"></ul><p class="m" style="font-size:14px">A full bar is 18 cm, about the most we print in one piece.</p><p class="say" id="fit"></p><p class="say" id="wall"></p></div></div></section>
+<div aria-live="polite"><p id="dims"></p><ul id="bars"></ul><p class="m" style="font-size:14px">A full bar is 180 mm (18 cm), about the most we print in one piece.</p><p class="say" id="fit"></p><p class="say" id="wall"></p></div></div></section>
 
 <style>
 #steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px;padding:16px 0;border-top:1px solid var(--line);counter-increment:s}#steps li:first-child{border:0;padding-top:0}#steps li::before{content:counter(s);grid-row:1/3;width:40px;height:40px;border-radius:12px;background:var(--o);color:#0A0A0A;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 5px #FF520030}
@@ -134,7 +135,7 @@ footer{border-top:1px solid #1D1D20;padding:28px 16px;text-align:center;color:va
 <section id="faq"><h2>Quick answers</h2><div class="card" style="padding-block:10px">
 <details open><summary>How much does it cost?</summary><p>Each model gets its own quote, based on your file, size and finish. You see it before you pay anything.</p></details>
 <details><summary>What files can I send?</summary><p>SketchUp, STL, 3MF, OBJ, STEP, Revit or ZIP, plus photos or PDF for reference. Up to 6 files, 20 MB each. For bigger files, use a Google Drive link that anyone can open.</p></details>
-<details><summary>Can you print something bigger than 18 cm?</summary><p>Yes. Bigger models are printed in parts.</p></details>
+<details><summary>Can you print something bigger than 180 mm (18 cm)?</summary><p>Yes. Bigger models are printed in parts.</p></details>
 <details><summary>Is a baseboard included?</summary><p>No, baseboards are not included.</p></details>
 <details><summary>Will you post my design?</summary><p>Only if you choose the photo promo. Otherwise your piece stays private.</p></details>
 </div></section>
@@ -145,13 +146,13 @@ footer{border-top:1px solid #1D1D20;padding:28px 16px;text-align:center;color:va
 <script>
 {
 // ===== EDIT THESE =====
-const ORDER_PAGE = "https://script.google.com/macros/s/AKfycbzJTGvVnor2gnQOdj5FcRMCKLWYdCtQNx14kfzepaJRaJlBVutq2tR5_tHdqs_JE94d-w/exec?from=website";
+const ORDER_PAGE = "order/";
 const PHOTOS = [ // upload photos beside this file, then list them here
 // ["photo1.jpg", "House model, 1:100"],
 ];
 // ======================
 const $ = i => document.getElementById(i), el = (t, p) => Object.assign(document.createElement(t), p);
-document.querySelectorAll('[data-order]').forEach(a => a.href = ORDER_PAGE);
+document.querySelectorAll('[data-order]').forEach(a => a.href = ORDER_PAGE + a.dataset.order);
 if (PHOTOS.length) { $('work').hidden = false; for (const [src, alt] of PHOTOS) { const f = el('figure', { className: 'card' }), i = el('img', { src, alt, loading: 'lazy' }); i.style.cssText = 'width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block;margin-bottom:10px'; f.append(i, alt); $('shots').append(f); } }
 
 // The thesis offer hides itself after January 31, 2027 (Philippine time).
@@ -213,13 +214,14 @@ document.addEventListener('visibilitychange', set);
 })();
 
 // Scale check
-const num = i => Math.max(0, parseFloat($(i).value) || 0), cm = n => String(Math.round(n * 10) / 10);
+const num = i => Math.max(0, parseFloat($(i).value) || 0), many = n => n.toLocaleString('en-US', { maximumFractionDigits: 1 }), mmOf = n => many(Math.round(n * 10)), cm = n => many(Math.round(n * 10) / 10);          // sizes are kept in cm and shown as mm (cm)
 const say = (i, a, b) => { $(i).hidden = false; $(i).replaceChildren(el('strong', { textContent: a }), b); };
 function calc() {
-const S = num('cS'), d = [['Length', 'cL'], ['Width', 'cW'], ['Height', 'cH']].map(([n, i]) => [n, S ? num(i) * 100 / S : 0]), w = S ? num('cT') / S : 0;
+document.querySelectorAll('.mm').forEach(l => { const v = num(l.querySelector('input').id); l.lastChild.textContent = v ? `(${many(v / 10)} cm)` : ''; });
+const S = num('cS'), d = [['Length', 'cL'], ['Width', 'cW'], ['Height', 'cH']].map(([n, i]) => [n, S ? num(i) / 10 / S : 0]), w = S ? num('cT') / S : 0;
 const ok = d.every(x => x[1] > 0);
-$('dims').textContent = ok ? d.map(x => cm(x[1])).join(' × ') + ' cm' : 'Fill in all the sizes';
-$('bars').innerHTML = d.map(([n, v]) => `<li><span>${n}</span><i><b style="width:${Math.min(100, v / .18)}%"></b></i><span>${cm(v)} cm</span></li>`).join('');
+$('dims').replaceChildren(...(ok ? [d.map(x => mmOf(x[1])).join(' × ') + ' mm', el('small', { textContent: `(${d.map(x => cm(x[1])).join(' × ')} cm)` })] : ['Fill in all the sizes']));
+$('bars').innerHTML = d.map(([n, v]) => `<li><span>${n}</span><i><b style="width:${Math.min(100, v / .18)}%"></b></i><span>${mmOf(v)} mm<small>(${cm(v)} cm)</small></span></li>`).join('');
 $('fit').hidden = $('wall').hidden = true; if (!ok) return;
 const n = d.reduce((p, x) => p * Math.max(1, Math.ceil(x[1] / 18 - 1e-9)), 1), mm = Math.floor(w * 100 + 1e-9) / 100;
 if (n > 1) say('fit', `Prints in about ${n} parts`, 'A smaller scale may fit in one piece.'); else say('fit', 'Fits in one piece', 'We confirm this when we check your file.');
