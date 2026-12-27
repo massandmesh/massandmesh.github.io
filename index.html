@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mass & Mesh Studio</title>
-<meta name="claude:search" content="Website of an architectural 3D printing studio. Visitors drag a slider to print a glowing model, check how big their design prints at a given scale, read terms, promos and file rules, and open the order page. Black with orange glow and rounded cards. Also called a business site or landing page.">
+<meta name="claude:search" content="Website of an architectural 3D printing studio. Visitors watch a printer build a glowing model, check how big their design prints at a given scale, read terms, promos and file rules, and open the order page. Black with orange glow and rounded cards. Also called a business site or landing page.">
 <meta name="description" content="Architectural scale models, 3D printed from your SketchUp or Revit file in Davao City.">
 <meta property="og:title" content="Mass & Mesh Studio">
 <meta property="og:description" content="Architectural scale models, 3D printed from your file in Davao City.">
@@ -35,13 +35,13 @@ header>div{max-width:1180px;margin:auto;padding:10px max(4vw,16px);display:flex;
 nav{display:flex}nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;font-size:15px;text-decoration:none;color:var(--m)}nav a:hover{color:var(--w)}
 header .btn{min-height:44px;padding:6px 18px;border-radius:13px;box-shadow:none}
 @media(max-width:900px){nav{display:none}}@media(max-width:480px){.logo small{display:none}.logo svg{width:54px}}
-#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 36px;align-items:center;padding-top:32px}
+#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px 36px;align-items:center;padding-top:32px;overflow-x:clip}
 #home p{font-size:18px;margin:20px 0 26px;max-width:40ch}.acts{display:flex;flex-wrap:wrap;gap:12px}
-.stage{background:radial-gradient(circle at 50% 58%,#8A2C00 0,#3A1200 34%,transparent 66%)}
-#model{display:block;width:100%;height:auto;aspect-ratio:600/570}
-.sl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;font-weight:600;max-width:430px;margin:auto}
-input[type=range]{accent-color:var(--o);width:100%;height:44px;cursor:pointer}
-@media(max-width:760px){#home{grid-template-columns:minmax(0,1fr)}#home p{margin:14px 0 20px}#model{max-width:390px;margin:auto}}
+.stage{position:relative;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:-6% 0;z-index:-1;background:radial-gradient(closest-side,#9A3300,#3A1200 52%,transparent);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-12%,-4%)}to{transform:translate(10%,5%)}}
+#model{display:block;width:100%;height:auto;aspect-ratio:550/500}
+@media(max-width:760px){#home{grid-template-columns:minmax(0,1fr)}#home p{margin:14px 0 20px}.stage{max-width:420px;width:100%;margin:auto}}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .glow{border:2px solid transparent;background:linear-gradient(100deg,#4A1A04,var(--card) 34%) padding-box,conic-gradient(from var(--a),#FF5200,#5A1E00 25%,#5A1E00 60%,#FFD9C7 92%,#FF5200) border-box;animation:r 7s linear infinite}@keyframes r{to{--a:360deg}}
 .promo{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}.promo h2{margin-bottom:8px;font-size:clamp(24px,3.2vw,34px)}
@@ -57,8 +57,7 @@ input[type=range]{accent-color:var(--o);width:100%;height:44px;cursor:pointer}
 <div><h1>Your design, in your hands</h1>
 <p>We 3D print architectural scale models from your SketchUp or Revit file. Send it raw or ready to print, and we reply with a quote and a finish date.</p>
 <div class="acts"><a class="btn" data-order>Place an order</a><a class="btn alt" data-order>Track my order</a></div></div>
-<div class="stage"><svg id="model" viewBox="0 30 600 570" role="img" aria-label="A 3D printer nozzle building a model of glowing towers"></svg>
-<div class="sl"><label for="prog">Mesh</label><input id="prog" type="range" min="0" max="100" value="62" aria-label="Print the model, from mesh to mass"><span>Mass</span></div></div>
+<div class="stage"><svg id="model" viewBox="0 0 550 500" role="img" aria-label="A 3D printer nozzle printing a new layer on a cluster of stacked towers"></svg></div>
 </section>
 
 <section id="thesis" style="padding-block:0"><div class="card glow promo">
@@ -159,36 +158,59 @@ if (PHOTOS.length) { $('work').hidden = false; for (const [src, alt] of PHOTOS) 
 const days = Math.floor((Date.parse('2027-02-01T00:00+08:00') - Date.now()) / 864e5);
 if (days < 0) $('thesis').hidden = true; else $('left').textContent = days ? days + (days > 1 ? ' days left.' : ' day left.') : 'Last day today.';
 
-// The model: printed layers up to the nozzle, wireframe above it.
-const P = (x, y, z) => (300 + (x - y) * 28).toFixed(1) + ' ' + (278 + (x + y) * 15.5 - z * 27).toFixed(1);
-const quad = (...p) => 'M' + p.map(a => P(...a)).join('L') + 'z';
-const path = (d, a) => `<path d="${d}" ${a}/>`;
-const BOX = [[.6,.6,4.2,4.2,7.4],[4.9,.6,9.4,4,4.4],[.6,4.9,4,9.4,3.2],[4.8,4.8,9.4,9.4,1.8]];
-const DEFS = '<defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF8A4F"/><stop offset="1" stop-color="#E84A00"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6B3A26"/><stop offset=".5" stop-color="#333336"/><stop offset="1" stop-color="#1D1D20"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#45210F"/><stop offset=".5" stop-color="#1B1B1E"/><stop offset="1" stop-color="#0E0E10"/></linearGradient><linearGradient id="n"><stop stop-color="#E9E9E6"/><stop offset=".5" stop-color="#A9A9A9"/><stop offset="1" stop-color="#5D5D60"/></linearGradient><radialGradient id="g"><stop stop-color="#FFD9C7"/><stop offset=".25" stop-color="#FF7433" stop-opacity=".8"/><stop offset="1" stop-color="#FF5200" stop-opacity="0"/></radialGradient></defs>';
-function draw(t) {
-const h = t * 7.4;
-let s = DEFS + path(quad([0,10,-.4],[10,10,-.4],[10,10,0],[0,10,0]), 'fill="#2B2B2F"') + path(quad([10,0,-.4],[10,10,-.4],[10,10,0],[10,0,0]), 'fill="#151517"') + path(quad([0,0,0],[10,0,0],[10,10,0],[0,10,0]), 'fill="#202024" stroke="#FF5200" stroke-opacity=".5"');
-for (const [a, b, c, d, z1] of BOX) {
-const top = Math.min(h, z1);
-if (top > 0) {
-let k = '';
-for (let z = .2; z < top; z += .2) k += `M${P(a,d,z)}L${P(c,d,z)}L${P(c,b,z)}`;
-s += path(quad([a,d,0],[c,d,0],[c,d,top],[a,d,top]), 'fill="url(#l)"') + path(quad([c,b,0],[c,d,0],[c,d,top],[c,b,top]), 'fill="url(#r)"') + path(k, 'fill="none" stroke="#000" stroke-opacity=".55" stroke-width="1.6"') + path(quad([a,b,top],[c,b,top],[c,d,top],[a,d,top]), 'fill="url(#t)" stroke="#FFB48F" stroke-width="1"');
+// Hero animation: the printer nozzle lays a new layer on the tall tower while the stacked floors open and close.
+(() => {
+const svg = $('model'), W = 66, H = 33, END = 600;
+const face = (x, y) => `M${x} ${y-H}L${x+W} ${y}L${x} ${y+H}L${x-W} ${y}z`;
+const sides = (x, y, h, tone) => {
+  let k = '';
+  for (let z = 8; z < h; z += 8) k += `M${x-W} ${y+z}L${x} ${y+H+z}L${x+W} ${y+z}`;
+  return `<path d="M${x-W} ${y}L${x} ${y+H}V${y+H+h}L${x-W} ${y+h}z" fill="url(#l${tone})"/><path d="M${x+W} ${y}L${x} ${y+H}V${y+H+h}L${x+W} ${y+h}z" fill="url(#r${tone})"/><path d="${k}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="2"/>`;
+};
+const top = (x, y, c) => `<path d="${face(x, y)}" fill="${c}" stroke="#fff" stroke-opacity=".16"/>`;
+const tower = (x, y, tone) => `<g>${sides(x, y, END-y, tone)}${top(x, y, '#38373C')}</g>`;
+const stack = (x, y, n, tone) => {
+  let g = `<g class="stack" data-n="${n}">` + sides(x, y + n*40, END-y, tone) + top(x, y + n*40, 'url(#o)');
+  for (let i = n - 1; i >= 0; i--) g += `<g class="slab" data-i="${i}">${sides(x, y + i*40, 30, tone)}${top(x, y + i*40, 'url(#o)')}</g>`;
+  return g + '</g>';
+};
+const grad = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`;
+svg.innerHTML = '<defs>' + grad('lc', '#55525A', '#6A3B2A', '#3A1A0C') + grad('rc', '#222125', '#1B1A1D', '#1A0C06') + grad('lw', '#6B3A28', '#A4461A', '#3A1500') + grad('rw', '#3A2016', '#5A2208', '#1C0A02')
+  + '<linearGradient id="o" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF8A4F"/><stop offset=".55" stop-color="#FF5200"/><stop offset="1" stop-color="#A83600"/></linearGradient><radialGradient id="g"><stop stop-color="#FFB27A" stop-opacity=".95"/><stop offset=".35" stop-color="#FF5200" stop-opacity=".45"/><stop offset="1" stop-color="#FF5200" stop-opacity="0"/></radialGradient>'
+  + '<linearGradient id="fade" x1="0" y1="330" x2="0" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="550" height="500"><rect width="550" height="500" fill="url(#fade)"/></mask></defs><g mask="url(#mk)">'
+  + tower(239, 170, 'c') + stack(384, 192, 3, 'c') + tower(311, 146, 'c') + '<g id="lay"></g>' + stack(166, 236, 3, 'w') + tower(456, 307, 'w') + tower(311, 334, 'w') + tower(93, 370, 'w') + stack(384, 350, 1, 'w') + tower(238, 418, 'w')
+  + '</g><g id="head"><circle r="54" fill="url(#g)"/><path d="M-7-6H0L-8-68H-27V-44z" fill="#D9D9DE"/><path d="M0-6H7L27-44V-68H-8z" fill="#8B8B93"/><rect x="-7" y="-6" width="14" height="6" fill="#FF5200"/><path d="M-32-160H-12V-68H-32z" fill="#3B3B40"/><path d="M-12-160H31V-68H-12z" fill="#222226"/></g>';
+const stacks = [...svg.querySelectorAll('.stack')], lay = svg.querySelector('#lay'), head = svg.querySelector('#head');
+// a point on the tall tower's top face: u runs along a printed line, v across the lines
+const at = (u, v, z) => [311 + (u - v) * W, 146 - H + (u + v) * H - z];
+const strip = (v0, v1, u0, u1) => {
+  const q = [at(u0, v0, 9), at(u1, v0, 9), at(u1, v1, 9), at(u0, v1, 9)], M = a => a.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join('') + 'z';
+  return `<path d="${M([at(u0, v1, 9), at(u1, v1, 9), at(u1, v1, 0), at(u0, v1, 0)])}" fill="#A83600"/><path d="${M([at(u1, v0, 9), at(u1, v1, 9), at(u1, v1, 0), at(u1, v0, 0)])}" fill="#C74100"/><path d="${M(q)}" fill="#FF6A22"/>`;
+};
+const ROWS = 4;
+function draw(ms) {
+  stacks.forEach((g, k) => {
+    const gap = 6 - 6 * Math.cos(ms / 1100 + k * 2.1), n = +g.dataset.n;
+    g.querySelectorAll('.slab').forEach(e => e.setAttribute('transform', `translate(0 ${(n - e.dataset.i) * (6 - gap)})`));
+  });
+  const c = (ms % 7000) / 7000, done = Math.min(1, c / .8) * ROWS, row = Math.min(ROWS - 1, done | 0), f = done - row, back = row % 2;
+  let s = '';
+  for (let i = 0; i < row; i++) s += strip(i / ROWS, (i + 1) / ROWS, 0, 1);
+  if (f > 0) s += strip(row / ROWS, (row + 1) / ROWS, back ? 1 - f : 0, back ? 1 : f);
+  lay.innerHTML = s;
+  lay.setAttribute('opacity', c < .9 ? 1 : (1 - c) * 10);
+  let [x, y] = at(back ? 1 - f : f, (row + .5) / ROWS, 9);
+  if (c > .8) { const b = Math.min(1, (c - .8) / .2), e = b * b * (3 - 2 * b), [x0, y0] = at(0, .5 / ROWS, 9); x += (x0 - x) * e; y += (y0 - y) * e - Math.sin(Math.PI * b) * 26; }
+  head.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
 }
-if (h < z1) {
-const n = Math.ceil(z1 - h), x = (a + c) / 2, y = (b + d) / 2; let m = '';
-for (let i = 0; i < n; i++) { const p = h + (z1 - h) * i / n, q = h + (z1 - h) * (i + 1) / n; m += `M${P(a,d,p)}L${P(x,d,q)}L${P(c,d,p)}L${P(c,y,q)}L${P(c,b,p)}M${P(a,d,q)}L${P(c,d,q)}L${P(c,b,q)}`; }
-m += quad([a,b,z1],[c,b,z1],[c,d,z1],[a,d,z1]) + `M${P(a,d,h)}L${P(a,d,z1)}M${P(c,d,h)}L${P(c,d,z1)}M${P(c,b,h)}L${P(c,b,z1)}`;
-s += path(m, 'fill="none" stroke="#FF7A40" stroke-opacity=".8" stroke-width="1.4" stroke-linejoin="round"');
-}
-}
-const [X, Y] = P(2.4 + Math.sin(t * 40) * 1.1, 2.4 + Math.cos(t * 40) * 1.1, h).split(' ').map(Number);
-$('model').innerHTML = s + `<circle cx="${X}" cy="${Y}" r="46" fill="url(#g)"/><g transform="translate(${X} ${Y})"><path d="M-5 0H5L17-30V-44H-17V-30z" fill="url(#n)"/><path d="M-20-44H20V-96H-20z" fill="#27272B"/><path d="M-20-58H20M-20-70H20M-20-82H20" stroke="#0B0B0C" stroke-width="4"/></g>`;
-}
-let held = false;
-$('prog').oninput = e => { held = true; draw(e.target.value / 100); };
-draw(.62);
-if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { let t0; const run = t => { if (held) return; t0 ??= t; const k = Math.min(1, (t - t0) / 3200), v = .62 * (1 - (1 - k) ** 2); $('prog').value = v * 100; draw(v); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+draw(3300);
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+let seen = true, id = 0;
+const run = ms => { draw(ms); id = requestAnimationFrame(run); };
+const set = () => { cancelAnimationFrame(id); if (seen && !document.hidden) id = requestAnimationFrame(run); };
+new IntersectionObserver(e => { seen = e[0].isIntersecting; set(); }).observe(svg);
+document.addEventListener('visibilitychange', set);
+})();
 
 // Scale check
 const num = i => Math.max(0, parseFloat($(i).value) || 0), cm = n => String(Math.round(n * 10) / 10);
