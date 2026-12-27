@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass & Mesh | Order a 3D print</title>
+<meta name="description" content="Send your 3D file, size it on your base, and get a quote. Track your order here too. Mass & Mesh, Davao City.">
+<meta property="og:title" content="Mass & Mesh | Order a 3D print">
+<meta property="og:description" content="Send your 3D file and get a quote. Architectural 3D printing in Davao City.">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Cpath d='M5 25V7l11 11V7l11 18z' fill='%23FF5200'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{min-height:100vh;box-sizing:border-box;margin:0;padding:24px;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;background:#060607;color:#FAFAFA;font:500 16px/1.5 Montserrat,Arial,sans-serif}
+svg{width:132px}a{color:#FF7A3D;font-weight:700}p{margin:0;max-width:36ch}
+i{width:132px;height:4px;border-radius:2px;background:#2B2B30 linear-gradient(#FF5100 0 0) 0/40% 100% no-repeat;animation:print 1.2s ease-in-out infinite alternate}
+@keyframes print{to{background-position:100%}}
+@media(prefers-reduced-motion:reduce){i{animation:none}}
+</style>
+</head>
+<body>
+<svg viewBox="280 157 961 465" role="img" aria-label="Mass &amp; Mesh"><path fill="#F4F4F1" d="M280 157H412L557 396 702 157H835L583 575H531L412 378V622H280z"/><path fill="#FF5200" d="M716 382 848 161V382zM711 390H845L711 608zM848 400V618H714zM856 173 970 382H856zM859 390H973V564zM1098 173 984 382H1098zM1095 390H981V564zM1106 161H1238L1106 372zM1241 171V382H1109zM1109 390H1241V608zM1106 400 1238 618H1106z"/></svg>
+<i id="bar"></i>
+<p id="say" role="status">Opening the order page</p>
+<noscript><p>Please turn on JavaScript, or message us on <a href="https://www.facebook.com/massnmesh/">Facebook</a>.</p></noscript>
+<script>
+// The order form is kept in the Mass & Mesh script on Google, so a change published there shows here by itself.
+const API = 'https://script.google.com/macros/s/AKfycbzJTGvVnor2gnQOdj5FcRMCKLWYdCtQNx14kfzepaJRaJlBVutq2tR5_tHdqs_JE94d-w/exec';
+const ask = async () => { const r = await (await fetch(API, { method: 'POST', credentials: 'omit', body: '{"fn":"page"}' })).json(); if (!r.ok) throw new Error(r.error); return r.ok; };
+ask().catch(ask).then(page => { document.open(); document.write(page); document.close(); }, () => {
+  document.getElementById('bar').remove();
+  document.getElementById('say').innerHTML = 'The order page didn\'t open. Check your internet and <a href="">try again</a>, or message us on <a href="https://www.facebook.com/massnmesh/">Facebook</a>.';
+});
+</script>
+</body>
+</html>
