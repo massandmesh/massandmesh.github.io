@@ -82,7 +82,7 @@ header .btn{min-height:44px;padding:6px 18px;border-radius:13px;box-shadow:none}
 <style>
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 40px}
 .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.f label{font-weight:600;font-size:15px}
-.f input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:600 16px Montserrat,Arial,sans-serif;color:var(--w);background:var(--in);border:1px solid #55555B;border-radius:14px}
+.f input,.f select{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:600 16px Montserrat,Arial,sans-serif;color:var(--w);background:var(--in);border:1px solid #55555B;border-radius:14px}
 #dims{font-weight:700;font-size:clamp(30px,4.6vw,46px);line-height:1.15;letter-spacing:-.03em}
 #dims small{display:block;margin-top:6px;font-weight:500;font-size:16px;letter-spacing:0;color:var(--m)}#bars small{display:block;font-weight:500;font-size:13px;color:var(--m)}.mm{position:relative}.mm input{padding-right:98px}.mm small{position:absolute;right:14px;bottom:14px;line-height:22px;font-weight:500;font-size:13px;color:var(--m);pointer-events:none}
 #bars{display:grid;gap:12px;margin:18px 0 10px}#bars li{display:grid;grid-template-columns:62px minmax(0,1fr) 84px;gap:10px;align-items:center;font-weight:600;font-size:15px}#bars i{height:14px;border-radius:7px;background:#303034;overflow:hidden}#bars b{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#B53A00,#FF5200)}#bars span:last-child{text-align:right}
@@ -95,7 +95,7 @@ header .btn{min-height:44px;padding:6px 18px;border-radius:13px;box-shadow:none}
 <label class="mm">Length, mm<input id="cL" type="number" min="0" step="any" inputmode="decimal" value="30000"><small></small></label>
 <label class="mm">Width, mm<input id="cW" type="number" min="0" step="any" inputmode="decimal" value="18000"><small></small></label>
 <label class="mm">Height, mm<input id="cH" type="number" min="0" step="any" inputmode="decimal" value="12000"><small></small></label>
-<label>Scale, 1 to<input id="cS" type="number" min="1" step="any" inputmode="numeric" value="200"></label>
+<label>Scale<select id="cS"></select></label><label id="cOb" hidden>Your scale, 1 to<input id="cO" type="number" min="0" step="any" inputmode="decimal" value="60"></label>
 <label class="mm" style="grid-column:1/-1">Thinnest wall in your model, mm<input id="cT" type="number" min="0" step="any" inputmode="decimal" value="200"><small></small></label>
 </div></div>
 <div aria-live="polite"><p id="dims"></p><ul id="bars"></ul><p class="m" style="font-size:14px">A full bar is 180 mm (18 cm), about the most we print in one piece.</p><p class="say" id="fit"></p><p class="say" id="wall"></p></div></div></section>
@@ -218,7 +218,7 @@ const num = i => Math.max(0, parseFloat($(i).value) || 0), many = n => n.toLocal
 const say = (i, a, b) => { $(i).hidden = false; $(i).replaceChildren(el('strong', { textContent: a }), b); };
 function calc() {
 document.querySelectorAll('.mm').forEach(l => { const v = num(l.querySelector('input').id); l.lastChild.textContent = v ? `(${many(v / 10)} cm)` : ''; });
-const S = num('cS'), d = [['Length', 'cL'], ['Width', 'cW'], ['Height', 'cH']].map(([n, i]) => [n, S ? num(i) / 10 / S : 0]), w = S ? num('cT') / S : 0;
+$('cOb').hidden = !!$('cS').value; const S = num('cS') || num('cO'), d = [['Length', 'cL'], ['Width', 'cW'], ['Height', 'cH']].map(([n, i]) => [n, S ? num(i) / 10 / S : 0]), w = S ? num('cT') / S : 0;
 const ok = d.every(x => x[1] > 0);
 $('dims').replaceChildren(...(ok ? [d.map(x => mmOf(x[1])).join(' × ') + ' mm', el('small', { textContent: `(${d.map(x => cm(x[1])).join(' × ')} cm)` })] : ['Fill in all the sizes']));
 $('bars').innerHTML = d.map(([n, v]) => `<li><span>${n}</span><i><b style="width:${Math.min(100, v / .18)}%"></b></i><span>${mmOf(v)} mm<small>(${cm(v)} cm)</small></span></li>`).join('');
@@ -227,7 +227,7 @@ const n = d.reduce((p, x) => p * Math.max(1, Math.ceil(x[1] / 18 - 1e-9)), 1), m
 if (n > 1) say('fit', `Prints in about ${n} parts`, 'A smaller scale may fit in one piece.'); else say('fit', 'Fits in one piece', 'We confirm this when we check your file.');
 if (w >= 1 - 1e-9) say('wall', `Walls print ${mm} mm thick`, 'That meets our 1 mm minimum.'); else if (w) say('wall', `Walls print only ${mm} mm thick`, `Too thin to print well. Make them at least ${Math.ceil(S)} mm in your model, or use a bigger scale.`);
 }
-for (const i of ['cL', 'cW', 'cH', 'cS', 'cT']) $(i).oninput = calc;
+$('cS').innerHTML = [10, 20, 25, 50, 75, 100, 125, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 5000, 10000].map(n => `<option value="${n}"${n === 200 ? ' selected' : ''}>1:${n}</option>`).join('') + '<option value="">Another scale</option>'; for (const i of ['cL', 'cW', 'cH', 'cS', 'cO', 'cT']) $(i).oninput = calc;
 calc();
 }
 </script>
